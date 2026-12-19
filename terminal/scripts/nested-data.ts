@@ -67,7 +67,10 @@ SEND "gh"
 SEND "="
 AWAIT "expr"
 SEND "laureates[0][\"knownName\"][\"en\"]" --enter
-AWAIT "laureates\[0\]\[\"knownName\"\]"
+# The new column's header shows truncated ("laureates[0][\"know…"); wait for
+# that in the header row, not for the full expression, which only flashes by
+# on the prompt line.
+AWAIT "laureates\[0\]\[\"know" --start-line 1 --end-line 2
 # Scroll to the First World War years: unawarded prizes and the Red Cross
 # (an organization, so no knownName) both show up as errors.
 SEND "zr"
