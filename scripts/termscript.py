@@ -25,11 +25,30 @@ ignored. Arguments are shell-quoted, and backslash escapes (\\n, \\t, \\x13,
         terminal/output/NAME.txt (optionally only a slice of lines).
         --trim drops the empty rows between a short sheet and the status bar.
 
+Animations (an animated SVG, sized like the screenshots):
+
+    ANIMATE NAME --alt TEXT
+        Start recording screenshots/NAME.svg (and terminal/output/NAME.txt).
+        Until END, every key sent is a frame: SEND of keys outside a prompt is a
+        command (shown in the command list with its longname from the status
+        bar); SEND while a prompt is open is typed into it. AWAIT, PAUSE and
+        CAPTURE work as usual and add no time to the animation.
+    CAPTION TEXT
+        Caption shown from here until the next CAPTION ("\n" for a new line).
+    HOLD SECS
+        Keep the current frame on screen SECS seconds longer.
+    POSTER
+        Make the current frame the one shown without animation (reduced
+        motion, PDF export). Default: the last frame.
+    END
+        Finish the animation and write it.
+
 Usage: scripts/termscript.py terminal/scripts/nested-data.ts [...]
 """
 
 import argparse
 import html
+import json
 import os
 import re
 import shlex
@@ -40,6 +59,8 @@ from pathlib import Path
 
 import pexpect
 import pyte
+
+import termanim
 
 REPO = Path(__file__).resolve().parent.parent
 SVG_DIR = REPO / "screenshots"
@@ -74,7 +95,10 @@ class Session:
             "LANG": "C.UTF-8",
             "LC_ALL": "C.UTF-8",
             "TZ": "UTC",
+            # terminal/misc/visidatarc.py reports idle state here (ANIMATE blocks)
+            "TERMSCRIPT_STATE": os.path.join(self.state_dir.name, "termscript-state.json"),
         }
+        self.state_path = env["TERMSCRIPT_STATE"]
         argv = shlex.split(shell)
         self.child = pexpect.spawn(argv[0], argv[1:], cwd=str(REPO), env=env,
                                    dimensions=(height, width))
@@ -120,6 +144,48 @@ class Session:
                 raise ScriptError(f"timed out after {timeout}s waiting for "
                                   f"{pattern!r}; screen was:\n" + self.dump())
             self.pump(0.1)
+
+    def vd_state(self):
+        """VisiData's last idle report (keys consumed, busy, sheet stack), or None."""
+        try:
+            with open(self.state_path) as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return None
+
+    def cells(self):
+        """The screen as rows of (char, fg, bg, bold, underline, italic), with colors
+        resolved to what's drawn, so equal-looking screens compare equal."""
+        rows = []
+        for y in range(self.height):
+            line = self.screen.buffer[y]
+            row = []
+            for x in range(self.width):
+                fg, bg, bold, underline, italic = cell_style(line[x])
+                ch = line[x].data
+                if not ch.strip() and not underline:
+                    row.append((ch, "", bg, False, False, False))
+                else:
+                    row.append((ch, fg, bg, bool(bold), bool(underline), bool(italic)))
+            rows.append(tuple(row))
+        return tuple(rows)
+
+    def settle_idle(self, keys, confirm=0.5, timeout=DEFAULT_TIMEOUT):
+        """Wait until VisiData has consumed `keys` keystrokes in total, has no threads
+        running, and the screen stays the same for `confirm` seconds while idle."""
+        deadline = time.monotonic() + timeout
+        while True:
+            self.pump(0.05)
+            st = self.vd_state()
+            if st and st["keys"] == keys and not st["busy"]:
+                before = self.cells()
+                self.pump(confirm)
+                st2 = self.vd_state()
+                if st2 and st2["keys"] == keys and not st2["busy"] and self.cells() == before:
+                    return before, st2["sheets"]
+            if time.monotonic() > deadline:
+                raise ScriptError(f"VisiData never went idle (expected {keys} keys, state {st}); "
+                                  "screen was:\n" + self.dump())
 
     def dump(self):
         return "\n".join(f"{i:3}| {l}" for i, l in enumerate(self.lines()))
@@ -234,6 +300,96 @@ def capture(session, name, start, end, trim):
     print(f"  captured {name}")
 
 
+STYLE = {"CELL_W": CELL_W, "CELL_H": CELL_H, "FONT_SIZE": FONT_SIZE, "PAD": PAD, "FONT": FONT,
+         "DEFAULT_FG": DEFAULT_FG, "DEFAULT_BG": DEFAULT_BG}
+
+
+# --- Animations ---------------------------------------------------------------------
+
+KEY_GAP, CMD_GAP, TYPE_LEAD, TYPE_GAP, SUBMIT_GAP = 0.25, 0.9, 0.4, 0.08, 0.6
+SHEETLIST_RE = re.compile(r"^\s*(?:…\s*)?\d+\S")
+LONGNAME_RE = re.compile(r"(\S+)\s{3}([a-z][\w-]*)")
+
+
+class Animation:
+    def __init__(self, session, name, alt):
+        if not alt:
+            raise ScriptError("ANIMATE needs --alt TEXT describing the animation")
+        session.settle()
+        st = session.vd_state()
+        if st is None:
+            raise ScriptError("ANIMATE needs VisiData running with terminal/misc/visidatarc.py")
+        self.session, self.name, self.alt = session, name, alt
+        self.keys = st["keys"]
+        self.t, self.frames, self.commands, self.captions = 0.0, [], [], []
+        self.poster = None
+        self.frame()
+
+    def frame(self):
+        screen, sheets = self.session.settle_idle(self.keys)
+        self.frames.append({"t": round(self.t, 3), "screen": screen, "sheets": sheets})
+
+    def prompt_open(self):
+        return not SHEETLIST_RE.match(self.session.lines()[-1])
+
+    def longname(self):
+        # The status bar shows "KEYS   longname": take the last such field (keys like
+        # "z|" contain the sheet-list separator, so don't split on it).
+        found = LONGNAME_RE.findall(self.session.lines()[-1])
+        return found[-1][1] if found else None
+
+    def key(self, ch):
+        self.session.send(ch)
+        self.keys += 1
+        self.frame()
+
+    def send(self, text, enter):
+        if self.prompt_open() and self.commands:
+            # typing into a prompt the previous command opened
+            self.t += TYPE_LEAD
+            for i, ch in enumerate(text):
+                if i:
+                    self.t += TYPE_GAP
+                self.key(ch)
+            self.commands[-1]["arg"] += text
+        else:
+            if len(self.frames) > 1 or self.t > 0:
+                self.t += CMD_GAP
+            cmd = {"t": round(self.t, 3), "keys": text, "longname": None, "arg": ""}
+            self.commands.append(cmd)
+            for i, ch in enumerate(text):
+                if i:
+                    self.t += KEY_GAP
+                self.key(ch)
+            if not self.prompt_open():
+                cmd["longname"] = self.longname()
+        if enter:
+            self.enter()
+
+    def enter(self):
+        self.t += SUBMIT_GAP
+        self.key("\r")
+        if self.commands and not self.commands[-1]["longname"] and not self.prompt_open():
+            self.commands[-1]["longname"] = self.longname()
+
+    def caption(self, text):
+        self.captions.append((round(self.t, 3), decode_escapes(text)))
+
+    def hold(self, secs):
+        self.t += secs
+
+    def finish(self):
+        total = round(self.t + 2.0, 3)
+        anim = {"name": self.name, "alt": self.alt, "frames": self.frames, "commands": self.commands,
+                "captions": self.captions, "total": total,
+                "poster": self.poster if self.poster is not None else len(self.frames) - 1}
+        SVG_DIR.mkdir(parents=True, exist_ok=True)
+        TEXT_DIR.mkdir(parents=True, exist_ok=True)
+        (SVG_DIR / f"{self.name}.svg").write_text(termanim.render(anim, STYLE))
+        (TEXT_DIR / f"{self.name}.txt").write_text(termanim.frames_text(anim))
+        print(f"  animated {self.name} ({len(self.frames)} frames, {total:.1f}s)")
+
+
 # --- Script interpreter -----------------------------------------------------------
 
 # Per command: (number of positional args, {option: type}). A bool option is a flag.
@@ -244,6 +400,11 @@ COMMANDS = {
     "AWAIT": (1, {"--start-line": int, "--end-line": int, "--timeout": float}),
     "PAUSE": (1, {}),
     "CAPTURE": (1, {"--start-line": int, "--end-line": int, "--trim": bool}),
+    "ANIMATE": (1, {"--alt": str}),
+    "CAPTION": (1, {}),
+    "HOLD": (1, {}),
+    "POSTER": (0, {}),
+    "END": (0, {}),
 }
 
 
@@ -274,7 +435,7 @@ def parse_line(line):
 
 def run_script(path):
     print(path)
-    session = None
+    session = anim = None
     try:
         for lineno, raw in enumerate(Path(path).read_text().splitlines(), 1):
             line = raw.strip()
@@ -287,10 +448,29 @@ def run_script(path):
                                       kw.get("width", 100), kw.get("height", 30))
                 elif session is None:
                     raise ScriptError("the script must start with INIT")
+                elif cmd == "SEND" and anim:
+                    anim.send(decode_escapes(args[0]), kw.get("enter", False))
                 elif cmd == "SEND":
                     session.send(decode_escapes(args[0]) + ("\r" if kw.get("enter") else ""))
+                elif cmd == "ENTER" and anim:
+                    anim.enter()
                 elif cmd == "ENTER":
                     session.send("\r")
+                elif cmd == "ANIMATE":
+                    if anim:
+                        raise ScriptError("ANIMATE inside another ANIMATE")
+                    anim = Animation(session, args[0], kw.get("alt"))
+                elif cmd in ("CAPTION", "HOLD", "POSTER", "END") and not anim:
+                    raise ScriptError(f"{cmd} outside ANIMATE")
+                elif cmd == "CAPTION":
+                    anim.caption(args[0])
+                elif cmd == "HOLD":
+                    anim.hold(float(args[0]))
+                elif cmd == "POSTER":
+                    anim.poster = len(anim.frames) - 1
+                elif cmd == "END":
+                    anim.finish()
+                    anim = None
                 elif cmd == "AWAIT":
                     session.await_(args[0], kw.get("start_line"), kw.get("end_line"),
                                    kw.get("timeout", DEFAULT_TIMEOUT))
@@ -301,6 +481,8 @@ def run_script(path):
                             kw.get("trim", False))
             except (ScriptError, ValueError) as e:
                 raise ScriptError(f"{path}:{lineno}: {line}\n{e}") from None
+        if anim:
+            raise ScriptError(f"{path}: ANIMATE {anim.name} has no END")
     finally:
         if session:
             session.close()

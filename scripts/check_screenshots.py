@@ -22,7 +22,7 @@ def main():
     captured = {}
     for ts in sorted((REPO / "terminal" / "scripts").glob("*.ts")):
         for line in ts.read_text().splitlines():
-            m = re.match(r"\s*CAPTURE\s+(\S+)", line)
+            m = re.match(r"\s*(?:CAPTURE|ANIMATE)\s+(\S+)", line)
             if m:
                 if m.group(1) in captured:
                     problems.append(f"{ts.name}: {m.group(1)} is also captured by "
@@ -44,7 +44,7 @@ def main():
         print(p)
     if problems:
         sys.exit(1)
-    print(f"{len(captured)} screenshots, all captured and embedded")
+    print(f"{len(captured)} screenshots and animations, all captured and embedded")
 
 
 if __name__ == "__main__":

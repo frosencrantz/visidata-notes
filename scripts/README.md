@@ -35,6 +35,26 @@ make refresh-data     # re-download datasets/prizes.json
 To add a screenshot, add a `CAPTURE name` step to the chapter's script and
 embed `![alt text](screenshots/name.svg)` in the chapter.
 
+## Animations
+
+For steps that move between sheets, a script can record an animated SVG instead,
+sized like the screenshots: wrap the steps in `ANIMATE name --alt "..."` … `END`,
+with `CAPTION` and `HOLD` to pace it (see the top of `termscript.py`). Above the
+terminal is a row of tabs for VisiData's sheet stack, each showing its selected-row
+count; when that count changes on a sheet that isn't current, its tab pulses. Below
+are the caption and a short list of the commands, read from VisiData's status bar.
+`scripts/termanim.py` draws it.
+
+Animations use only CSS (no script) and freeze on a poster frame (`POSTER`, or the
+last frame) for readers who ask for reduced motion and in viewers that don't animate.
+GitHub can't pause an animation in a page, so keep the stills nearby, for example
+in a `<details>` block under the animation.
+
+Every frame waits for VisiData to go idle rather than for the screen to stop changing:
+`terminal/misc/visidatarc.py` reports how many keys VisiData has consumed and whether
+it is still working, and repaints the whole screen, so frames come out the same on a
+slow or busy machine.
+
 ## Automatic updates
 
 - **Screenshots** (`.github/workflows/screenshots.yml`): on every push that

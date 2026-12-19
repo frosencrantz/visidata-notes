@@ -1,0 +1,136 @@
+== t=0.00s  [prizes › prizes[0].nobelPrizes › prizes[0].nobelPrizes_laureates_unfurled]
+  File  Edit  View  Column  Row  Data  Plot  System  Help     | VisiData 3.5dev | Support VisiData:
+ awardYear │ category.en        │ category.no        │ category.se        │ categoryFullName   │ d>
+ 1901      │ Chemistry          │ Kjemi              │ Kemi               │ {3} en=The Nobel P…│ 1…
+ 1901      │ Literature         │ Litteratur         │ Litteratur         │ {3} en=The Nobel P…│ 1…
+ 1901      │ Peace              │ Fred               │ Fred               │ {3} en=The Nobel P…│ 1…
+ 1901      │ Peace              │ Fred               │ Fred               │ {3} en=The Nobel P…│ 1…
+ 1901      │ Physics            │ Fysikk             │ Fysik              │ {3} en=The Nobel P…│ 1…
+ 1901      │ Physiology or Medi…│ Fysiologi eller me…│ Fysiologi eller me…│ {3} en=The Nobel P…│ 1…
+ 1902      │ Chemistry          │ Kjemi              │ Kemi               │ {3} en=The Nobel P…│ 1…
+ 1902      │ Literature         │ Litteratur         │ Litteratur         │ {3} en=The Nobel P…│ 1…
+ 1902      │ Peace              │ Fred               │ Fred               │ {3} en=The Nobel P…│ 1…
+ 1902      │ Peace              │ Fred               │ Fred               │ {3} en=The Nobel P…│ 1…
+ 1902      │ Physics            │ Fysikk             │ Fysik              │ {3} en=The Nobel P…│ 1…
+ 1902      │ Physics            │ Fysikk             │ Fysik              │ {3} en=The Nobel P…│ 1…
+ 1902      │ Physiology or Medi…│ Fysiologi eller me…│ Fysiologi eller me…│ {3} en=The Nobel P…│ 1…
+1›prizes | 2›prizes[…obelPrizes | 3›prizes[0].nobelPri gu   unselect-rows       1075 rows  [M][1/1]
+== t=2.10s  [prizes › prizes[0].nobelPrizes › prizes[0].nobelPrizes_laureates_unfurled › prizes[0].nobelPrizes_laureates_unfurled_category.en_freq]
+  File  Edit  View  Column  Row  Data  Plot  System  Help     | VisiData 3.5dev | Support VisiData:
+ category.en        ║↓count  ♯│ percent%│ histogram                             ~║
+ Physiology or Medi…║     241 │   22.42 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ║
+ Physics            ║     236 │   21.95 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  ║
+ Chemistry          ║     208 │   19.35 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■       ║
+ Peace              ║     162 │   15.07 │ ■■■■■■■■■■■■■■■■■■■■■■■■■              ║
+ Literature         ║     129 │   12.00 │ ■■■■■■■■■■■■■■■■■■■■                   ║
+ Economic Sciences  ║      99 │    9.21 │ ■■■■■■■■■■■■■■■                        ║
+
+
+
+
+
+
+
+1›prizes | 2›prizes[…obelPrizes | 3›prizes[…s_unfurled | 6 Shift+F   freq-col          6 bins [1/1]
+== t=4.20s  [prizes › prizes[0].nobelPrizes › prizes[0].nobelPrizes_laureates_unfurled › prizes[0].nobelPrizes_laureates_unfurled_category.en_freq]
+  File  Edit  View  Column  Row  Data  Plot  System  Help     | VisiData 3.5dev | Support VisiData:
+ category.en        ║↓count  ♯│ percent%│ histogram                             ~║
+ Physiology or Medi…║     241 │   22.42 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ║
+ Physics            ║     236 │   21.95 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  ║
+ Chemistry          ║     208 │   19.35 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■       ║
+ Peace              ║     162 │   15.07 │ ■■■■■■■■■■■■■■■■■■■■■■■■■              ║
+ Literature         ║     129 │   12.00 │ ■■■■■■■■■■■■■■■■■■■■                   ║
+ Economic Sciences  ║      99 │    9.21 │ ■■■■■■■■■■■■■■■                        ║
+
+
+
+
+
+
+
+1›prizes | 2›prizes[…obelPrizes | 3›prizes[…s_unfurled | 6📶priz g   freq-col          6 bins [1/1]
+== t=4.45s  [prizes › prizes[0].nobelPrizes › prizes[0].nobelPrizes_laureates_unfurled › prizes[0].nobelPrizes_laureates_unfurled_category.en_freq]
+  File  Edit  View  Column  Row  Data  Plot  System  Help     | VisiData 3.5dev | Support VisiData:
+ category.en        ║↓count  ♯│ percent%│ histogram                             ~║
+ Physiology or Medi…║     241 │   22.42 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ║
+ Physics            ║     236 │   21.95 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  ║
+ Chemistry          ║     208 │   19.35 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■       ║
+ Peace              ║     162 │   15.07 │ ■■■■■■■■■■■■■■■■■■■■■■■■■              ║
+ Literature         ║     129 │   12.00 │ ■■■■■■■■■■■■■■■■■■■■                   ║
+ Economic Sciences  ║      99 │    9.21 │ ■■■■■■■■■■■■■■■                        ║
+
+
+
+
+
+
+
+1›prizes | 2›prizes[…obelPrizes | 3›prizes[…s_unfurled | 6📶prize gg   go-top          6 bins [1/1]
+== t=5.35s  [prizes › prizes[0].nobelPrizes › prizes[0].nobelPrizes_laureates_unfurled › prizes[0].nobelPrizes_laureates_unfurled_category.en_freq]
+  File  Edit  View  Column  Row  Data  Plot  System  Help     | VisiData 3.5dev | Support VisiData:
+ category.en        ║↓count  ♯│ percent%│ histogram                             ~║
+ Physiology or Medi…║     241 │   22.42 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ║
+ Physics            ║     236 │   21.95 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  ║
+ Chemistry          ║     208 │   19.35 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■       ║
+ Peace              ║     162 │   15.07 │ ■■■■■■■■■■■■■■■■■■■■■■■■■              ║
+ Literature         ║     129 │   12.00 │ ■■■■■■■■■■■■■■■■■■■■                   ║
+ Economic Sciences  ║      99 │    9.21 │ ■■■■■■■■■■■■■■■                        ║
+
+
+
+
+
+
+
+1›prizes | 2›prizes[…obelPrizes | 3›prizes[…s_unfurled | 6📶prize j   go-down          6 bins [1/1]
+== t=6.25s  [prizes › prizes[0].nobelPrizes › prizes[0].nobelPrizes_laureates_unfurled •236 › prizes[0].nobelPrizes_laureates_unfurled_category.en_freq •1]
+  File  Edit  View  Column  Row  Data  Plot  System  Help     | VisiData 3.5dev | Support VisiData:
+ category.en        ║↓count  ♯│ percent%│ histogram                             ~║
+ Physiology or Medi…║     241 │   22.42 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ║
+•Physics            ║     236 │   21.95 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  ║
+ Chemistry          ║     208 │   19.35 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■       ║
+ Peace              ║     162 │   15.07 │ ■■■■■■■■■■■■■■■■■■■■■■■■■              ║
+ Literature         ║     129 │   12.00 │ ■■■■■■■■■■■■■■■■■■■■                   ║
+ Economic Sciences  ║      99 │    9.21 │ ■■■■■■■■■■■■■■■                        ║
+
+
+
+
+
+
+
+1›prizes | 2›prizes[…obelPrizes | 3›prizes[…s_unfurled | 6 s   select-row          6 bins  •1 [1/1]
+== t=7.95s  [prizes › prizes[0].nobelPrizes › prizes[0].nobelPrizes_laureates_unfurled •444 › prizes[0].nobelPrizes_laureates_unfurled_category.en_freq •2]
+  File  Edit  View  Column  Row  Data  Plot  System  Help     | VisiData 3.5dev | Support VisiData:
+ category.en        ║↓count  ♯│ percent%│ histogram                             ~║
+ Physiology or Medi…║     241 │   22.42 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ║
+•Physics            ║     236 │   21.95 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  ║
+•Chemistry          ║     208 │   19.35 │ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■       ║
+ Peace              ║     162 │   15.07 │ ■■■■■■■■■■■■■■■■■■■■■■■■■              ║
+ Literature         ║     129 │   12.00 │ ■■■■■■■■■■■■■■■■■■■■                   ║
+ Economic Sciences  ║      99 │    9.21 │ ■■■■■■■■■■■■■■■                        ║
+
+
+
+
+
+
+
+1›prizes | 2›prizes[…obelPrizes | 3›prizes[…s_unfurled | 6 s   select-row          6 bins  •2 [1/1]
+== t=10.65s  [prizes › prizes[0].nobelPrizes › prizes[0].nobelPrizes_laureates_unfurled •444]
+  File  Edit  View  Column  Row  Data  Plot  System  Help     | VisiData 3.5dev | Support VisiData:
+ awardYear │ category.en        │ category.no        │ category.se        │ categoryFullName   │ d>
+•1901      │ Chemistry          │ Kjemi              │ Kemi               │ {3} en=The Nobel P…│ 1…
+ 1901      │ Literature         │ Litteratur         │ Litteratur         │ {3} en=The Nobel P…│ 1…
+ 1901      │ Peace              │ Fred               │ Fred               │ {3} en=The Nobel P…│ 1…
+ 1901      │ Peace              │ Fred               │ Fred               │ {3} en=The Nobel P…│ 1…
+•1901      │ Physics            │ Fysikk             │ Fysik              │ {3} en=The Nobel P…│ 1…
+ 1901      │ Physiology or Medi…│ Fysiologi eller me…│ Fysiologi eller me…│ {3} en=The Nobel P…│ 1…
+•1902      │ Chemistry          │ Kjemi              │ Kemi               │ {3} en=The Nobel P…│ 1…
+ 1902      │ Literature         │ Litteratur         │ Litteratur         │ {3} en=The Nobel P…│ 1…
+ 1902      │ Peace              │ Fred               │ Fred               │ {3} en=The Nobel P…│ 1…
+ 1902      │ Peace              │ Fred               │ Fred               │ {3} en=The Nobel P…│ 1…
+•1902      │ Physics            │ Fysikk             │ Fysik              │ {3} en=The Nobel P…│ 1…
+•1902      │ Physics            │ Fysikk             │ Fysik              │ {3} en=The Nobel P…│ 1…
+ 1902      │ Physiology or Medi…│ Fysiologi eller me…│ Fysiologi eller me…│ {3} en=The Nobel P…│ 1…
+1›prizes | 2›prizes[…obelPrizes | 3›prizes[0].nobelP q   quit-sheet       1075 rows  [M] •444 [1/1]

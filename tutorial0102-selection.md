@@ -30,9 +30,15 @@ not laureates_value
 
 The status bar reports 49 rows selected — the unawarded prizes, found in one stroke. Press `"` to isolate them, or `z\` (`unselect-expr`) to release them.
 
+![Animation: z| with the expression not laureates_value selects the 49 unawarded prizes, zr 91 jumps to the First World War years where they are marked with •, and " opens them as their own sheet](screenshots/selection-expr-dup.svg)
+
+<details><summary>Still images</summary>
+
 ![The unfurled sheet with the 49 unawarded prizes selected, marked with • in the war years 1914–1916](screenshots/selection-01-select-expr.svg)
 
 ![The 49 unawarded prizes opened as their own sheet with " (dup-selected)](screenshots/selection-02-dup-selected.svg)
+
+</details>
 
 Because select and unselect are separate commands, you can *sculpt* a selection incrementally: select a broad set with one expression, then carve pieces away with `z\`, add more with a second `z|`, and only then act. Nothing commits until you use a verb.
 
@@ -82,9 +88,15 @@ The most advanced selection trick doesn't add a keystroke — it changes where y
 * On a frequency table (`Shift+F`), `s` on a bin selects that bin's underlying source rows. Want all the Physics and Chemistry laureate-rows selected? Frequency on `category.en`, `s` on two rows, `q` back — done.
 * The Describe sheet (`Shift+I`) goes further: put the cursor on any summary cell — say, the `errors` count for a column, or its `nulls` — and `z s` selects exactly those rows back on the source sheet.
 
+![Animation: Shift+F opens a frequency table on category.en; s on the Physics and Chemistry bins selects their rows on the source sheet, whose count climbs to 444; q returns to the source sheet with those rows selected](screenshots/selection-freq-control-panel.svg)
+
+<details><summary>Still images</summary>
+
 ![The frequency table on category.en with the Physics and Chemistry bins selected](screenshots/selection-05-freq-select.svg)
 
 ![Back on the source sheet, the 444 Physics and Chemistry rows are selected](screenshots/selection-06-freq-selected-source.svg)
+
+</details>
 
 This inverts the usual flow. Instead of "scroll the data looking for problems," it's "read the summary, select the problem from above, dive down to the culprits already highlighted." On a million-row sheet, that inversion is the difference between minutes and seconds.
 
